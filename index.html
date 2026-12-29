@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mother</title>
 <meta name="description" content="A factory that can build anything, starting with itself.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#efece4">
 <meta property="og:url" content="https://motherfab.github.io/">
 <meta property="og:image" content="https://motherfab.github.io/media/share.jpg">
 <meta property="og:title" content="Mother">
@@ -14,110 +14,49 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300&display=swap">
+<link rel="stylesheet" href="style.css?v=1798515816">
+<link rel="stylesheet" href="film.css?v=1798515816">
 </head>
 <body>
-
-<header>
-  <nav>
-    <a href="#loop">The loop</a>
-    <a href="#next">What comes next</a>
-    <button type="button" data-film>Watch the film</button>
-  </nav>
-</header>
-
-<main id="top">
-
-<!-- the film, moved by the scroll -->
-<section id="build" aria-label="One robot builds a factory">
-  <div class="stage">
-    <div class="cam" id="cam">
-      <img id="still" alt="An orange robot stands alone in the dark" src="media/s0.webp">
-      <video id="intro" muted playsinline preload="auto" src="media/intro.mp4"></video>
-    </div>
-    <div class="shade"></div>
-    <div class="words">
-      <h1 class="say on" data-from="0" data-to="126">A factory that can build anything, starting with itself.</h1>
-      <p class="say" data-from="146" data-to="352">One robot builds a machine.</p>
-      <p class="say" data-from="384" data-to="664">The machine makes a part.</p>
-      <p class="say" data-from="692" data-to="926">The part becomes a motor.</p>
-      <p class="say" data-from="962" data-to="1344">The motor becomes a second robot.</p>
-      <p class="say" data-from="1384" data-to="1600">And the factory builds itself.</p>
-      <p class="say" data-from="1636" data-to="9999">A robot designed for the factory. A factory designed for the robot.</p>
-    </div>
-    <button type="button" class="go" id="go"><i></i><span>Scroll</span></button>
-    <div class="lamps" id="lamps" role="group" aria-label="Jump to a moment"></div>
+<nav aria-label="Pages"><a href="index.html" aria-current=page>Film</a><a href="robot.html">Robot</a><a href="machines.html">Machines</a><a href="factory.html">Factory</a><a href="contact.html">Contact</a></nav>
+<main>
+<section id="film" class="open" data-tone="dark" aria-label="The film: one robot builds a factory">
+  <div class="cam" id="cam"><img alt="An orange robot stands alone in the dark" src="media/s0.webp"><video id="video" muted playsinline preload="auto"></video></div>
+  <div class="shade"></div>
+  <h1 class="say">A factory that can build anything, starting with itself.</h1>
+  <button type="button" class="go" id="go" aria-label="Scroll down"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></svg></button>
+  <div class="keys">
+    <button type="button" id="pause" aria-label="Pause"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+    <button type="button" id="sound" aria-label="Sound on"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5zM15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5zM16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg></button>
+    <button type="button" id="fill" aria-label="Full screen"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg></button>
   </div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Place in the film">
 </section>
-
-<!-- the loop -->
-<section id="loop">
-  <h2 class="say">Everything we design is made to improve itself <em>and copy itself.</em></h2>
-  <div class="ring" id="ring">
-    <img src="media/loop.webp" alt="A glowing ring on a dark floor joins a robot, a machine tool and the parts of a motor">
-    <canvas id="pulse" aria-hidden="true"></canvas>
-    <p class="robots">Better robots</p>
-    <p class="machines">Better machines</p>
-    <p class="parts">Better parts</p>
-  </div>
-  <div class="three">
-    <figure>
-      <video muted loop playsinline preload="none" poster="media/robots.webp" data-src="media/robots.mp4" aria-label="The orange robot, seen from all around"></video>
-      <figcaption><b>Better robots</b> Two arms, one column and a base that rolls to the work. Nothing it does not need.</figcaption>
-    </figure>
-    <figure>
-      <video muted loop playsinline preload="none" poster="media/machines.webp" data-src="media/machines.mp4" aria-label="A machine cuts teeth into a metal ring"></video>
-      <figcaption><b>Better machines</b> No screens and no panels. They are drawn for the robots that build them and run them.</figcaption>
-    </figure>
-    <figure>
-      <video muted loop playsinline preload="none" poster="media/parts.webp" data-src="media/parts.mp4" aria-label="An electric motor is put together, seen in time-lapse"></video>
-      <figcaption><b>Better parts</b> Motors are cut, wound and tested on the same floor where the robots are put together.</figcaption>
-    </figure>
-  </div>
+<section class="full home-robot" data-tone="light">
+  <video data-film="pass" muted playsinline loop preload="none" poster="media/pass.webp" aria-label="The robot hands a gear from one hand to the other"></video>
+  <div class="foot"><h2>A robot designed to build robots.</h2><a class="next" href="robot.html">Robot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
 </section>
-
-<!-- thousands of robots in the dark, and one light -->
-<section id="next" class="sea">
-  <img src="media/sea.webp" loading="lazy" alt="Thousands of orange robots in rows, going back into the dark">
-  <div class="night" id="night"></div>
-  <h2 class="say">Each factory builds the next one.</h2>
+<section class="seq strip" data-tone="light" style="--len:190">
+  <div class="stick"><img src="media/line.webp" srcset="media/line-s.webp 4500w, media/line.webp 9000w" sizes="(max-width:760px) 2400px, 5200px" alt="All the machines of the factory in one row, with orange robots between them">
+  <div class="foot"><h2>Machines that robots run and robots build.</h2><a class="next" href="machines.html">Machines<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
 </section>
-
-<section class="all">
-  <img src="media/hall.webp" loading="lazy" alt="A hall of machines going back into the dark, orange robots at work on each of them">
-  <div>
-    <h2 class="say">First it builds itself. Then it builds everything else.</h2>
-    <p>A factory like this does not care what it makes. Give it a new drawing, and the same robots on the same floor build something new.</p>
-  </div>
+<section class="full under" data-tone="light">
+  <video data-film="fly" muted playsinline loop preload="none" poster="media/fly.webp" aria-label="A flight through the factory, seven robots at work"></video>
+  <div class="foot"><h2>A factory that makes its own robots.</h2><a class="next" href="factory.html">Factory<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
 </section>
-
-<!-- the lights go off -->
-<section id="dark" aria-label="The lights go off">
-  <div class="stage">
-    <div class="cam" id="cam2"><img id="still2" src="media/s6.webp" loading="lazy" alt="The whole factory from above, its lights going off row by row"></div>
-    <div class="shade"></div>
-    <div class="words"><p class="say" id="last">The fastest way to build everything is to first build what builds itself.</p></div>
-  </div>
+<section class="full under dark" data-tone="dark">
+  <video data-film="build" muted playsinline loop preload="none" poster="media/build.webp" aria-label="One robot builds another, part by part, until two robots stand facing each other"></video>
+  <div class="foot"><h2>Better robots build better machines. Better machines build better robots.</h2><a class="next" href="contact.html">Contact<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
 </section>
-
 </main>
-
-<footer>
-  <p class="say">We are Mother. We design the robot, the machines and the factory as one. Now we build them.</p>
-  <div>
-    <button type="button" data-film>Watch the film</button>
-    <a href="#top">Turn the lights back on</a>
-  </div>
-  <p class="mark" id="mark" role="img" aria-label="Mother"><svg viewBox="0 -40 790 156" aria-hidden="true"><path fill="currentColor" d="M0 36A36 36 0 0 1 36 0V16A20 20 0 0 0 16 36zM0 40h16v76h-16zM40 0h36v16h-36zM80 0h16v116h-16zM100 0h36v16h-36zM176 36A36 36 0 0 0 140 0V16A20 20 0 0 1 160 36zM160 40h16v76h-16zM202 36A36 36 0 0 1 238 0V16A20 20 0 0 0 218 36zM242 0h36v16h-36zM318 36A36 36 0 0 0 282 0V16A20 20 0 0 1 302 36zM202 40h16v36h-16zM302 40h16v36h-16zM202 80A36 36 0 0 0 238 116V100A20 20 0 0 1 218 80zM242 100h36v16h-36zM318 80A36 36 0 0 1 282 116V100A20 20 0 0 0 302 80zM336 0h36v16h-36zM376 -40h16v116h-16zM396 0h36v16h-36zM376 80A36 36 0 0 0 412 116V100A20 20 0 0 1 392 80zM450 -40h16v76h-16zM450 40h16v76h-16zM470 0h36v16h-36zM546 36A36 36 0 0 0 510 0V16A20 20 0 0 1 530 36zM530 40h16v76h-16zM572 36A36 36 0 0 1 608 0V16A20 20 0 0 0 588 36zM612 0h36v16h-36zM688 36A36 36 0 0 0 652 0V16A20 20 0 0 1 672 36zM572 40h16v36h-16zM612 40h76v16h-76zM572 80A36 36 0 0 0 608 116V100A20 20 0 0 1 588 80zM612 100h76v16h-76zM714 36A36 36 0 0 1 750 0V16A20 20 0 0 0 730 36zM714 40h16v76h-16zM754 0h36v16h-36z"/></svg></p>
+<footer data-tone="dark">
+  <ul><li><a href="#film">Film</a></li><li><a href="robot.html">Robot</a></li><li><a href="machines.html">Machines</a></li><li><a href="factory.html">Factory</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <p class="word" data-word="mother" role="img" aria-label="Mother"></p>
 </footer>
-
-<dialog id="theatre" aria-label="The film">
-  <video id="film" controls playsinline preload="none" poster="media/s0.webp"></video>
-  <button type="button" id="shut">Close</button>
-</dialog>
-
-<script src="word.js"></script>
-<script src="main.js"></script>
+<script src="words.js?v=1798515816"></script>
+<script src="site.js?v=1798515816"></script>
+<script src="film.js?v=1798515816"></script>
+<script src="dark.js?v=1798515816"></script>
 </body>
 </html>

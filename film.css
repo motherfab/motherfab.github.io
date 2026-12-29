@@ -1,0 +1,59 @@
+/* the film window, the ring and the field of robots */
+#film,#loop,.sea,.all{--lamp:#fff2df;color:var(--paper)}
+.say{line-height:1.34;max-width:19em;text-wrap:balance}
+em{font-style:normal;color:var(--accent)}
+/* the film fills the window */
+#film{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.cam video{opacity:0}
+.cam video.on{opacity:1}
+#film>:not(.cam){transition:opacity .9s}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 58% 66% at 0 100%,#000 0,#000c 42%,#0000),linear-gradient(#0000 80%,#000b);pointer-events:none}
+#film .say{position:absolute;left:var(--side);bottom:clamp(84px,13vh,150px);text-shadow:0 0 26px #000a}
+#film:not(.open) :is(.say,.shade){opacity:0}
+#film::after{content:"";position:absolute;inset:auto 0 0;height:min(170px,24%);background:linear-gradient(#0000,#0009 55%,#000d);pointer-events:none;transition:opacity .9s}
+#film>:is(.say,.go,.keys,#seek){z-index:1}
+/* the keys of the film */
+.go,.keys{position:absolute;bottom:24px;display:flex}
+.go{left:calc(var(--side) - 11px)}
+.keys{right:calc(var(--side) - 11px);gap:6px}
+.go,.keys button{width:44px;height:44px;align-items:center;justify-content:center;opacity:.86;transition:opacity .3s}
+.go:hover,.keys button:hover{opacity:1}
+#film svg{width:27px;height:27px;fill:none;stroke:var(--paper);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #000a)}
+#film .b,.still #pause .a,.hush #sound .a,#film:fullscreen #fill .a{display:none}
+.still #pause .b,.hush #sound .b,#film:fullscreen #fill .b{display:block!important}
+.hush:not(.heard) #sound svg{stroke:var(--accent)}
+/* a line to move in the film; with sound on, everything but the film goes away by itself */
+#seek{position:absolute;left:0;bottom:0;width:100%;height:22px;margin:0;appearance:none;background:none;cursor:pointer;--at:0%}
+#seek::-webkit-slider-runnable-track{height:22px;background:linear-gradient(90deg,var(--lamp) var(--at),#fff3 var(--at)) 0 100%/100% 2px no-repeat}
+#seek::-moz-range-track{height:22px;background:linear-gradient(90deg,var(--lamp) var(--at),#fff3 var(--at)) 0 100%/100% 2px no-repeat}
+#seek::-webkit-slider-thumb{appearance:none;width:22px;height:22px;opacity:0}
+#seek::-moz-range-thumb{width:22px;height:22px;opacity:0}
+#film.quiet>:not(.cam),#film.quiet::after{opacity:0;pointer-events:none}
+.quiet{cursor:none}
+#film:fullscreen .go{display:none}
+
+#loop{position:relative;overflow:clip;background:#000}
+#loop>.say{position:absolute;z-index:1;left:var(--side);top:6.7vw;max-width:15em}
+.ring{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden}
+.ring img,.ring canvas{position:absolute;inset:0;width:100%;height:100%}
+.ring p{position:absolute;color:var(--soft);font-size:var(--t);letter-spacing:-.012em;line-height:1;transition:color .7s;white-space:nowrap}
+.ring p.on{color:var(--paper)}
+.robots{left:48.4%;top:29%}.machines{left:70.6%;top:84.5%}.parts{left:var(--side);top:67.5%}
+
+.sea,.all{position:relative;height:max(100vh,56.25vw);height:max(100svh,56.25vw);overflow:hidden;background:#000}
+.sea img,.all img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.sea img{filter:brightness(1.45) saturate(.94)}
+.night{position:absolute;inset:0 0 -3px;background:linear-gradient(#0000 72%,#000 95%),radial-gradient(circle at var(--x,62%) var(--y,68%),#0000 0,#0000 8vmax,#0009 20vmax,#000d 34vmax,#000f 62vmax)}
+.sea .say,.all>div{position:absolute;left:var(--side);right:var(--side);top:clamp(110px,18vh,210px)}
+.all p{margin-top:26px;max-width:31em;color:var(--soft)}
+
+@media(max-aspect-ratio:3/2){.shade{background:linear-gradient(#0000 52%,#000c 78%,#000)}}
+@media(max-width:760px){
+  #loop{padding-top:96px}
+  #loop>.say{position:static;padding:0 var(--side)}
+  .ring{width:max(100%,600px);margin:26px 0 0 calc((100% - max(100%,600px))*.54)}
+  .robots{left:49%}.machines{left:60.5%;top:91%}.parts{left:21.5%;top:86%}
+  .sea img{object-position:50% 100%}.all img{object-position:38% 100%}
+}
